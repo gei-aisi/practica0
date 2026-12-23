@@ -10,6 +10,8 @@ class VagrantPlugins::ProviderVirtualBox::Action::Network
   end
 end
 
+require 'socket'
+
 Vagrant.configure("2") do |config|
     # Box and hostname settings
     config.vm.box = "XXX"
@@ -55,6 +57,9 @@ Vagrant.configure("2") do |config|
 	vb.customize ["storageattach", :id, "--storagectl", sasController, "--port", XXX, "--device", 0, "--type", "XXX", "--medium", diskFile]
     end
 
+    host_user = ENV['USER'] || ENV['USERNAME'] || 'N/A'
+    host_name = Socket.gethostname rescue 'N/A
+  
     # VM provisioning through an inline shell script
     config.vm.provision "bootstrap", type: "XXX", run: "XXX", inline: <<-SHELL
 	apt update
@@ -63,6 +68,7 @@ Vagrant.configure("2") do |config|
 	systemctl
 	systemctl
 	mkdir -p
+	echo "#{host_user}@#{host_name}" > /var/www/html/php/.host_id
     SHELL
     
     # VM provisioning through external shell scripts
