@@ -12,7 +12,7 @@ class VagrantPlugins::ProviderVirtualBox::Action::Network
 end
 
 Vagrant.configure("2") do |config|
-  config.vm.box_url = File.expand_path("../provisioning/debian-13.json", __dir__)
+  config.vm.box_server_url = "XXX"
   config.vm.box = "XXX"
   config.vm.box_version = "XXX"
   config.vm.box_check_update = false

@@ -15,7 +15,7 @@ require 'socket'
 
 Vagrant.configure("2") do |config|
   # Box and hostname settings
-  config.vm.box_url = File.expand_path("provisioning/debian-13.json", __dir__)
+  config.vm.box_server_url = "XXX"
   config.vm.box = "XXX"
   config.vm.box_version = "XXX"
   config.vm.box_check_update = XXX
