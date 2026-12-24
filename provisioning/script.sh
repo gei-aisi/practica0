@@ -1,8 +1,8 @@
 #!/bin/bash
 
 if [ $# -ne 1 ]; then
-   echo "Syntax error: $0 MOUNT_POINT"
-   exit -1
+    echo "Syntax error: $0 MOUNT_POINT"
+    exit -1
 fi
 
 MOUNT_POINT=$1
@@ -31,7 +31,7 @@ lsblk >> $FILE
 lshw -class storage -short >> $FILE
 
 if [ -f "$FILE" ]; then
-	cat $INDEX >> $FILE
+    cat $INDEX >> $FILE
 else
-	echo "$INDEX not found!" >> $FILE
+    echo "$INDEX not found!" >> $FILE
 fi

@@ -1,8 +1,8 @@
 #!/bin/bash
 
 if [ $# -ne 1 ]; then
-   echo "Syntax error: $0 MOUNT_POINT"
-   exit -1
+    echo "Syntax error: $0 MOUNT_POINT"
+    exit -1
 fi
 
 MOUNT_POINT=$1
@@ -23,12 +23,13 @@ echo "El disco del sistema operativo es: /dev/$ROOT_DISK"
 # Listamos solo discos (-d), sin encabezados (-n), solo el nombre (-o NAME)
 TARGET_DISK=""
 for disk in $(lsblk -dno NAME | grep '^[sv]d'); do
-   if [ "$disk" != "$ROOT_DISK" ]; then
-       TARGET_DISK="/dev/$disk"
+    if [ "$disk" != "$ROOT_DISK" ]; then
+        TARGET_DISK="/dev/$disk"
         break
-   fi
+    fi
 done
 
+# Paso 3. Comprobar que se ha encontrado el disco adicional
 if [ -z "$TARGET_DISK" ]; then
     echo "ERROR: No se encontró un disco adicional."
     exit 1
@@ -36,23 +37,7 @@ fi
 
 echo "Disco adicional detectado: $TARGET_DISK"
 
-# Paso 3. Configuración del montaje en fstab usando el UUID
-# Añadir a /etc/fstab si no existe para que persista tras reiniciar
-if ! grep -q "$MOUNT_POINT" /etc/fstab; then
-    # Obtener el UUID
-    UUID=$(lsblk -no UUID $TARGET_DISK)
-
-    if [ -z "$UUID" ]; then
-        echo "No se pudo encontrar el UUID para $TARGET_DISK (sin formato?)"
-    else
-        echo "Configurando montaje automático en fstab de $TARGET_DISK (UUID=$UUID)..."
-        echo "UUID=$UUID $MOUNT_POINT ext4 defaults,nofail 0 0" >> /etc/fstab
-    fi
-else
-    echo "El UUID ya está configurado en /etc/fstab."
-fi
-
-# Paso 4. Formatear el disco 
+# Paso 4. Formatear el disco
 #  Comprobar si ya tiene formato para evitar errores o borrar datos
 # 'blkid' devuelve 0 si hay sistema de archivos, 2 si no lo hay.
 if blkid "$TARGET_DISK"; then
@@ -73,3 +58,19 @@ fi
 
 #  Paso 6. Listar los sistemas de ficheros
 XXX
+
+# Paso 7. Configuración del montaje en fstab usando el UUID
+# Añadir a /etc/fstab si no existe para que persista tras reiniciar
+if ! grep -q "$MOUNT_POINT" /etc/fstab; then
+    # Obtener el UUID
+    UUID=$(blkid -s UUID -o value "$TARGET_DISK")
+
+    if [ -z "$UUID" ]; then
+        echo "No se pudo encontrar el UUID para $TARGET_DISK (sin formato?)"
+    else
+        echo "Configurando montaje automático en fstab de $TARGET_DISK (UUID=$UUID)..."
+        echo "UUID=$UUID $MOUNT_POINT ext4 defaults,nofail 0 0" >> /etc/fstab
+    fi
+else
+    echo "El UUID ya está configurado en /etc/fstab."
+fi

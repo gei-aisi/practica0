@@ -1,6 +1,7 @@
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 require_relative '../provisioning/vbox.rb'
+require_relative '../provisioning/hosts.rb'
 VBoxUtils.check_version('7.2.4')
 Vagrant.require_version ">= 2.4.9"
 
@@ -11,22 +12,25 @@ class VagrantPlugins::ProviderVirtualBox::Action::Network
 end
 
 Vagrant.configure("2") do |config|
-    config.vm.box = "XXX"
-    config.vm.box_version = "XXX"
-    config.vm.box_check_update = false
-    config.vm.hostname = "dbserver"
-    config.vm.network "XXX", ip: "XXX"
-    config.hostmanager.enabled = true
-    config.hostmanager.manage_host = true
-    config.hostmanager.manage_guest = true
+  config.vm.box_url = File.expand_path("../provisioning/debian-13.json", __dir__)
+  config.vm.box = "XXX"
+  config.vm.box_version = "XXX"
+  config.vm.box_check_update = false
+  config.vm.hostname = "XXX-dbserver" # You MUST use your student PREFIX here
+  config.vm.network "XXX", ip: "XXX"
+  config.hostmanager.enabled = true
+  config.hostmanager.manage_host = true
+  config.hostmanager.manage_guest = true
 
-    config.vm.provider "virtualbox" do |vb|
-	vb.name = "AISI-P0-#{config.vm.hostname}"
-	vb.gui = false
-	vb.cpus = 1
-	vb.memory = 1024
-	vb.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
-    end
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "AISI-P0-#{config.vm.hostname}"
+    vb.gui = false
+    vb.check_guest_additions = false
+    vb.cpus = 1
+    vb.memory = 1024
+    vb.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
+  end
 
-    config.vm.provision "db", type: "XXX", run: "XXX", path: "provisioning/db.sh"
+  config.vm.provision "db", type: "XXX", run: "XXX", path: "provisioning/db.sh"
+  config.vm.provision "hosts", type: "shell", run: "always", path: "../provisioning/hosts.sh", args: HostsUtils.vm_entries
 end

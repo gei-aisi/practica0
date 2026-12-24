@@ -1,0 +1,88 @@
+{
+  "name": "rreye/debian-13",
+  "description": "Debian 13 (trixie)",
+  "versions": [
+    {
+      "version": "20260303",
+      "providers": [
+        {
+          "name": "libvirt",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260303/providers/libvirt/amd64/vagrant.box",
+          "architecture": "amd64",
+          "checksum_type": "NONE"
+        },
+        {
+          "name": "virtualbox",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260303/providers/virtualbox/amd64/vagrant.box",
+          "architecture": "amd64",
+          "checksum_type": "NONE"
+        },
+        {
+          "name": "virtualbox",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260303/providers/virtualbox/arm64/vagrant.box",
+          "architecture": "arm64",
+          "checksum_type": "NONE"
+        },
+        {
+          "name": "vmware_desktop",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260303/providers/vmware_desktop/amd64/vagrant.box",
+          "architecture": "amd64",
+          "checksum_type": "NONE"
+        },
+        {
+          "name": "vmware_desktop",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260303/providers/vmware_desktop/arm64/vagrant.box",
+          "architecture": "arm64",
+          "checksum_type": "NONE"
+        }
+      ]
+    },
+    {
+      "version": "20260304",
+      "providers": [
+        {
+          "name": "libvirt",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260304/providers/libvirt/amd64/vagrant.box",
+          "architecture": "amd64",
+          "checksum_type": "NONE"
+        },
+        {
+          "name": "libvirt",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260304/providers/libvirt/arm64/vagrant.box",
+          "architecture": "arm64",
+          "checksum_type": "NONE"
+        },
+        {
+          "name": "utm",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260304/providers/utm/arm64/vagrant.box",
+          "architecture": "arm64",
+          "checksum_type": "NONE"
+        },
+        {
+          "name": "virtualbox",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260304/providers/virtualbox/amd64/vagrant.box",
+          "architecture": "amd64",
+          "checksum_type": "NONE"
+        },
+        {
+          "name": "virtualbox",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260304/providers/virtualbox/arm64/vagrant.box",
+          "architecture": "arm64",
+          "checksum_type": "NONE"
+        },
+        {
+          "name": "vmware_desktop",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260304/providers/vmware_desktop/amd64/vagrant.box",
+          "architecture": "amd64",
+          "checksum_type": "NONE"
+        },
+        {
+          "name": "vmware_desktop",
+          "url": "https://gac.udc.es/git/rober/vagrant-boxes/media/branch/main/rreye/debian-13/versions/20260304/providers/vmware_desktop/arm64/vagrant.box",
+          "architecture": "arm64",
+          "checksum_type": "NONE"
+        }
+      ]
+    }
+  ]
+}
